@@ -45,7 +45,7 @@ export function Programma() {
                 </ul>
                 <p className="small mt12">
                   <b>Sjabloon:</b> <span className="muted">{w.sjabloon}</span>
-                  {w.nr > 1 && <span className="tiny"> · komt in fase 2</span>}
+                  {![1, 2, 4].includes(w.nr) && <span className="tiny"> · komt in fase 2</span>}
                 </p>
               </div>
             </details>

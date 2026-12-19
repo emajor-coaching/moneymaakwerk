@@ -4,10 +4,7 @@ import { BEDRAGEN, bedrag, bedragJaar } from "../content/bedragen";
 import { begrip } from "../content/begrippen";
 import type { Begrip } from "../content/begrippen";
 import { ga, useApp } from "../lib/app";
-
-const euro = (n: number) => n.toLocaleString("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-const num = (s: string) => Number(s.replace(/\./g, "").replace(",", ".")) || 0;
-const fmt = (n: number) => (n ? String(Math.round(n * 10) / 10).replace(".", ",") : "");
+import { euro, fmt, num, Rij, Totaal } from "../components/reken";
 
 const BRON = {
   vakantiegeld: { label: "Rijksoverheid, hoe hoog is mijn vakantiegeld", url: "https://www.rijksoverheid.nl/onderwerpen/vakantiedagen-en-vakantiegeld/vraag-en-antwoord/hoe-hoog-is-mijn-vakantiegeld" },
@@ -17,29 +14,6 @@ const BRON = {
 
 type Invoer = { inkomen: string; kosten: string; buffer: string; weken: string; uren: string };
 const LEEG: Invoer = { inkomen: "", kosten: "", buffer: "", weken: "", uren: "" };
-
-/** Een regel in een rekenhulp: label links, getal rechts. */
-function Rij({ label, waarde, zet, ph }: { label: ReactNode; waarde: string; zet: (s: string) => void; ph?: string }) {
-  return (
-    <label className="rij">
-      <span>{label}</span>
-      <input inputMode="decimal" value={waarde} placeholder={ph ?? "0"} onChange={(e) => zet(e.target.value)} />
-    </label>
-  );
-}
-
-function Totaal({ tekst, waarde, onGebruik }: { tekst: string; waarde: string; onGebruik: () => void }) {
-  return (
-    <div className="totaal">
-      <span>
-        {tekst}: {waarde}
-      </span>
-      <button type="button" className="btn2" onClick={onGebruik}>
-        Neem over
-      </button>
-    </div>
-  );
-}
 
 /** Rekenhulp: inkomen vanuit je huidige of gewenste brutoloon. */
 function HulpInkomen({ gebruik }: { gebruik: (n: number) => void }) {
