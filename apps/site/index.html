@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZZP Kickstart</title>
+<meta name="description" content="Twaalf weken, één uur per week. Daarna sta je ingeschreven, is je administratie op orde, weet je wat je apart zet voor de belasting en weten klanten je te vinden.">
+<!-- Adres van de hub. Pas dit aan zodra het subdomein er is, bijvoorbeeld https://hub.domeinnaam.nl -->
+<meta name="hub-url" content="https://zzp-kickstart-hub.vercel.app">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--alt:#f6f5f2;--ink:#141414;--soft:#66645e;--faint:#9a988f;--line:#e7e5e0;--acc:#ff5a1f;--acc2:#fff0e9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.06;margin:0}
+a{color:inherit}
+button,select,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.band{padding-block:clamp(48px,7vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.alt{background:var(--alt)}
+.kick{font-size:14.5px;font-weight:600;color:var(--acc);margin:0 0 12px}
+.h2{font-size:clamp(30px,4vw,48px);max-width:17em}
+.sub{color:var(--soft);font-size:18px;max-width:38em;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;min-height:52px;padding:0 26px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#000}
+.btn.acc{background:var(--acc)}.btn.acc:hover{background:#e84a12}
+.btn2{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;background:var(--bg);cursor:pointer}
+.btn2:hover{background:var(--alt)}
+.micro{font-size:14px;color:var(--faint);margin-top:12px}
+/* nav */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1140px;margin:0 auto;padding:14px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+nav ul{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--soft)}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:14.5px;color:#fff}
+@media(max-width:760px){nav ul li:not(:last-child):not(.login){display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(32px,5vw,72px)}
+.hero h1{font-size:clamp(40px,5.6vw,70px)}
+.hero h1 span{color:var(--faint)}
+.hero .sub{font-size:clamp(17px,1.6vw,19.5px)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.mock{background:var(--alt);border-radius:28px;padding:clamp(18px,3vw,32px);position:relative}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 48px -28px rgba(0,0,0,.25)}
+.mrow{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--soft);margin-bottom:14px}
+.mbar{height:6px;border-radius:6px;background:#ebe9e3;overflow:hidden;margin-bottom:18px}
+.mbar i{display:block;height:100%;width:31%;background:var(--acc)}
+.mcard h3{font-size:21px;margin-bottom:14px}
+.mcard ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mcard li{display:flex;gap:10px;font-size:15px;align-items:flex-start}
+.mcard li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #c9c6bd;margin-top:2px}
+.mcard li.ok{color:var(--faint);text-decoration:line-through}
+.mcard li.ok::before{background:var(--acc);border-color:var(--acc)}
+.mtool{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft);display:grid;gap:4px}
+.mtool b{color:var(--ink)}
+.mnote{position:absolute;right:clamp(10px,2vw,24px);bottom:-18px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:13.5px;max-width:240px;box-shadow:0 12px 24px -12px rgba(0,0,0,.4)}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* proof strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(48px,6vw,80px)}
+.strip div{padding:22px 4px}
+.strip div+div{border-left:1px solid var(--line);padding-left:24px}
+@media(max-width:700px){.strip div+div{border-left:0;padding-left:4px;border-top:1px solid var(--line)}}
+.strip b{display:block;font-family:"Inter Tight";font-weight:600;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.15}
+.strip span{color:var(--soft);font-size:14.5px}
+/* pain */
+.thoughts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:36px}
+.thoughts p{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px 22px;font-family:"Inter Tight";font-size:19px;letter-spacing:-.01em;line-height:1.35}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;margin-top:44px}
+.cost h3{font-size:18px;margin-bottom:6px}
+.cost p{margin:0;color:var(--soft);font-size:15.5px}
+/* before after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:36px}
+@media(max-width:720px){.ba{grid-template-columns:minmax(0,1fr)}}
+.ba>div{border-radius:22px;padding:28px}
+.ba .now{background:var(--alt)}
+.ba .then{background:var(--ink);color:#fff}
+.ba h3{font-size:22px;margin-bottom:16px}
+.ba ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ba li{display:flex;gap:12px}
+.ba .now li::before{content:"–";color:var(--faint);font-weight:700}
+.ba .then li::before{content:"✓";color:var(--acc);font-weight:700}
+/* value stack */
+.stack{margin-top:36px;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.stack div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);align-items:start}
+.stack div:last-child{border-bottom:0}
+.stack i{font-style:normal;width:44px;height:44px;border-radius:12px;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-family:"Inter Tight";font-weight:700}
+.stack h3{font-size:18px;margin:2px 0 4px;letter-spacing:-.01em}
+.stack p{margin:0;color:var(--soft);font-size:15.5px}
+.gains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:12px}
+.gains div{background:var(--alt);border-radius:20px;padding:22px}
+.gains b{font-family:"Inter Tight";font-size:22px;letter-spacing:-.02em;display:block;margin-bottom:6px}
+.gains p{margin:0;color:var(--soft);font-size:15px}
+/* how to get most */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin-top:40px;counter-reset:s}
+.steps div{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
+.steps div::before{content:counter(s);font-family:"Inter Tight";font-weight:600;color:var(--acc);font-size:15px}
+.steps h3{font-size:20px;margin:6px 0 6px}
+.steps p{margin:0;color:var(--soft);font-size:15.5px}
+/* compare */
+.scroll{overflow-x:auto;margin-top:36px;border:1px solid var(--line);border-radius:22px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+th,td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;color:var(--soft)}
+thead th{font-family:"Inter Tight";font-weight:600;font-size:15px;color:var(--ink)}
+thead th.me{color:var(--acc)}
+td.me{background:var(--acc2);font-weight:600}
+tr:last-child td{border-bottom:0}
+.y{color:var(--acc);font-weight:700}.n{color:#c4c1b8}.h{color:var(--soft)}
+.honest{margin-top:16px;color:var(--soft);font-size:15.5px;max-width:48em}
+/* 2027 */
+.law{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:36px}
+.law div{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.law b{display:block;font-family:"Inter Tight";font-size:30px;letter-spacing:-.03em;line-height:1.1;margin-bottom:8px}
+.law h3{font-size:17px;margin-bottom:6px}
+.law p{margin:0;color:var(--soft);font-size:15px}
+.law a{font-size:13.5px;color:var(--faint)}
+/* tips */
+.tips{columns:2 320px;column-gap:40px;margin-top:36px;padding:0;list-style:none;counter-reset:t}
+.tips li{break-inside:avoid;counter-increment:t;display:grid;grid-template-columns:34px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line)}
+.tips li::before{content:counter(t);font-family:"Inter Tight";font-weight:600;color:var(--acc)}
+/* pricing */
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:36px;align-items:stretch}
+.price>div{border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.price .best{border:2px solid var(--ink);position:relative}
+.price h3{font-size:20px}
+.amt{font-family:"Inter Tight";font-weight:600;font-size:44px;letter-spacing:-.03em;line-height:1}
+.amt small{font-size:15px;color:var(--soft);font-weight:500;letter-spacing:0}
+.price ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;flex:1}
+.price li{display:flex;gap:10px}.price li::before{content:"✓";color:var(--acc);font-weight:700}
+.guar{display:flex;gap:16px;align-items:center;margin-top:16px;background:var(--acc2);border-radius:20px;padding:20px 24px}
+.guar svg{flex:none}
+.guar p{margin:0}
+.sample{font-size:13.5px;color:var(--faint);margin-top:12px}
+/* faq */
+.faq{margin-top:32px;border-top:1px solid var(--line);max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-family:"Inter Tight";font-weight:600;font-size:18.5px;letter-spacing:-.01em;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:24px;font-weight:400;color:var(--soft)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 20px;color:var(--soft);max-width:44em}
+/* final */
+.final{background:var(--ink);color:#fff;text-align:center}
+.final h2{font-size:clamp(32px,4.6vw,56px);max-width:14em;margin:0 auto}
+.final p{color:#bdbbb4;max-width:34em;margin:16px auto 28px;font-size:18px}
+.src{font-size:13.5px;color:var(--faint)}
+.src ol{padding-left:20px;margin:10px 0 0;display:grid;gap:4px}
+.src a{overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+/* form view */
+.fv{min-height:100vh;background:var(--alt)}
+.fwrap{max-width:720px;margin:0 auto}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(5vw,16px);max-width:1140px;margin:0 auto}
+.fhead a{text-decoration:none;color:var(--soft);font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,44px);box-shadow:0 24px 48px -32px rgba(0,0,0,.22)}
+.fprog{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:14px;color:var(--soft)}
+.fprog div{flex:1;height:6px;border-radius:6px;background:#ebe9e3;overflow:hidden}
+.fprog i{display:block;height:100%;background:var(--acc);transition:width .35s}
+fieldset{border:0;margin:0;padding:0}
+legend{font-family:"Inter Tight";font-weight:600;letter-spacing:-.02em;font-size:clamp(26px,3.4vw,34px);line-height:1.12;padding:0;margin-bottom:8px}
+.fhint{color:var(--soft);margin:0 0 22px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt label{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 16px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s;font-size:15.5px;line-height:1.35}
+.opt label::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid #c9c6bd;background:#fff}
+.opt input[type=radio]+label::before{border-radius:50%}
+.opt input[type=checkbox]+label::before{border-radius:6px}
+.opt label:hover{border-color:#cfccc4}
+.opt input:checked+label{border-color:var(--acc);background:var(--acc2)}
+.opt input:checked+label::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px #fff}
+.opt input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.sublabel{font-weight:600;margin:24px 0 10px;font-size:15.5px}
+.fld{display:grid;gap:6px;margin-bottom:14px;font-weight:500;font-size:15px}
+.fld input{min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font-size:16px;background:#fff}
+.fld input:focus{border-color:var(--ink);outline:none}
+.cons{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--soft);margin-top:6px;cursor:pointer}
+.cons input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.fnav .btn{margin-left:auto}
+.fmsg{min-height:1.5em;color:#c2410c;font-size:14.5px;margin:14px 0 0}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:18px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--faint)}
+/* result */
+.res h2{font-size:clamp(30px,4vw,42px);margin:8px 0 12px}
+.big{display:flex;gap:20px;align-items:center;margin:22px 0;padding:22px;border-radius:20px;background:var(--acc2)}
+.big b{font-family:"Inter Tight";font-weight:600;font-size:56px;letter-spacing:-.04em;line-height:1;color:var(--acc)}
+.big p{margin:0}
+.rlist{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.rlist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.rlist li span{font-size:13px;font-weight:600;color:var(--acc);white-space:nowrap;padding-top:2px}
+.warn{background:var(--alt);border-radius:16px;padding:16px 18px;margin:0 0 12px;font-size:15.5px}
+.saved{font-size:14.5px;color:var(--soft);margin:20px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="sales">
+<div class="top">
+<nav>
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#141414" stroke-width="2"/><path d="M13 1a12 12 0 0 1 12 12H13Z" fill="#ff5a1f"/></svg>ZZP Kickstart</a>
+  <ul><li><a href="#wat">Wat je krijgt</a></li><li><a href="#vergelijk">Vergelijk</a></li><li><a href="#2027">Nieuw in 2027</a></li><li><a href="#vragen">Vragen</a></li><li class="login"><a data-hub="#/inloggen" href="#">Inloggen</a></li><li><a class="btn" href="#startcheck">Doe de startcheck</a></li></ul>
+</nav>
+</div>
+
+<section class="band" id="top" style="padding-top:0">
+  <div class="wrap hero">
+    <div>
+      <p class="kick">Voor wie start, of net gestart is, als zzp'er</p>
+      <h1>Doe gewoon je vak. <span>Wij zetten de rest op volgorde.</span></h1>
+      <p class="sub">Twaalf weken, één uur per week. Daarna sta je ingeschreven, is je administratie op orde, weet je wat je apart zet voor de belasting en weten klanten je te vinden.</p>
+      <div class="ctas"><a class="btn acc" href="#startcheck">Doe de gratis startcheck</a><a class="btn2" href="#wat">Bekijk wat je krijgt</a></div>
+      <p class="micro">2 minuten. Je ziet direct in welke week jij begint.</p>
+    </div>
+    <div class="mock" aria-label="Voorbeeld van een week in ZZP Kickstart">
+      <div class="mcard">
+        <div class="mrow"><span>Week 4 van 12</span><span>11 van 36 taken klaar</span></div>
+        <div class="mbar"><i></i></div>
+        <h3>Belasting zonder verrassingen</h3>
+        <ul>
+          <li class="ok">Uren bijhouden vanaf vandaag</li>
+          <li>Elke factuur een vast percentage naar je belastingrekening</li>
+          <li>Voorlopige aanslag aanvragen in Mijn Belastingdienst</li>
+        </ul>
+        <div class="mtool"><span><b>Wel:</b> een urenregistratie in je boekhoudpakket</span><span><b>Niet:</b> een dure belastingcursus</span></div>
+      </div>
+      <div class="mnote">Check-in vrijdag: hoe ging week 4?</div>
+    </div>
+  </div>
+  <div class="wrap strip">
+    <div><b>± 14.500</b><span>nieuwe eenmanszaken en andere ondernemers per maand (CBS, derde kwartaal 2026). Je bent niet de enige die dit uitzoekt.</span></div>
+    <div><b>36 taken</b><span>drie per week, allemaal af te vinken</span></div>
+    <div><b>1 uur</b><span>per week is genoeg als je de volgorde volgt</span></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="kick">Herkenbaar?</p>
+    <h2 class="h2">Je bent gestart om je vak te doen. Niet om veertig tabbladen open te hebben.</h2>
+    <div class="thoughts">
+      <p>"Moet ik nou wel of geen btw rekenen?"</p>
+      <p>"Hoeveel moet ik eigenlijk apart zetten?"</p>
+      <p>"AOV, broodfonds, niks? Ik kom er niet uit."</p>
+      <p>"Logo en website doe ik later wel."</p>
+    </div>
+    <div class="cost">
+      <div><h3>Geen uren bijgehouden</h3><p>Zonder bewijs voor 1.225 uur kun je de zelfstandigenaftrek en startersaftrek mislopen.</p></div>
+      <div><h3>Niets apart gezet</h3><p>Zonder voorlopige aanslag komt de rekening voor inkomstenbelasting en Zvw in één keer, achteraf. Vraag hem dus zelf aan als je winst verwacht.</p></div>
+      <div><h3>Voorwaarden niet gegeven</h3><p>Je klant moet je algemene voorwaarden vóór de overeenkomst kunnen lezen. Deponeren bij de KvK vervangt dat niet.</p></div>
+      <div><h3>Eén vaste opdrachtgever</h3><p>Werk je bijna alleen voor één klant, dan lijkt het sneller op een dienstverband. Daar wordt weer op gehandhaafd.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">Waar je over twaalf weken staat</p>
+    <h2 class="h2">Van "ik moet nog van alles" naar "het staat".</h2>
+    <div class="ba">
+      <div class="now"><h3>Vandaag</h3><ul><li>Een lijst in je hoofd die elke avond langer wordt</li><li>Geen idee wat je op je rekening mag uitgeven</li><li>Facturen in Word, bonnen in je jaszak</li><li>Twijfel over je tarief, dus te laag</li><li>Een naam, maar nog geen plek waar klanten je vinden</li></ul></div>
+      <div class="then"><h3>Over 12 weken</h3><ul><li>Ingeschreven, met de juiste keuze over btw en KOR</li><li>Een belastingrekening die automatisch meegroeit</li><li>Eén boekhoudpakket, gekoppeld aan je bank</li><li>Een onderbouwd tarief en vaste pakketten</li><li>Website, Google-profiel en je eerste reviews</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="wat">
+  <div class="wrap">
+    <p class="kick">Wat je krijgt</p>
+    <h2 class="h2">Alles wat een starter nodig heeft, in de volgorde waarin je het nodig hebt.</h2>
+    <div class="stack">
+      <div><i>12</i><span><h3>Twaalf weekmodules</h3><p>Elke week één thema: van aanbod en prijs tot je eerste btw-aangifte. Kort uitgelegd, zonder vakjargon.</p></span></div>
+      <div><i>36</i><span><h3>Een afvinklijst van 36 taken</h3><p>Drie concrete taken per week. Wat je al geregeld hebt, vink je bij de startcheck meteen af.</p></span></div>
+      <div><i>6</i><span><h3>Sjablonen die je direct gebruikt</h3><p>Tariefcalculator, factuursjabloon, urenlog, algemene voorwaarden, opdrachtovereenkomst en een privacyverklaring.</p></span></div>
+      <div><i>✓</i><span><h3>De wel-en-niet-gids</h3><p>Per week welke tool je echt nodig hebt, en welk abonnement je kunt laten liggen. Scheelt geld en keuzestress.</p></span></div>
+      <div><i>€</i><span><h3>De regelingencheck</h3><p>Zelfstandigenaftrek, startersaftrek, mkb-winstvrijstelling, KOR, KIA en Bbz: welke voor jou gelden, en welke niet.</p></span></div>
+      <div><i>☺</i><span><h3>Een check-in elke vrijdag</h3><p>Eén korte vraag: wat is gelukt, waar zit je vast? Zo blijf je bij, ook in een drukke week.</p></span></div>
+      <div><i>Q</i><span><h3>Je eerste kwartaal samen afsluiten</h3><p>In week 12 doe je je eerste btw-aangifte met een stappenplan ernaast, en zie je je cijfers voor het eerst op één rij.</p></span></div>
+    </div>
+    <div class="gains">
+      <div><b>Rust</b><p>Je weet wat deze week moet, en wat pas later.</p></div>
+      <div><b>Tijd</b><p>Geen avonden googelen: de volgorde en uitleg liggen klaar.</p></div>
+      <div><b>Geld</b><p>Geen gemiste aftrekposten, geen overbodige abonnementen, een tarief dat klopt.</p></div>
+      <div><b>Zekerheid</b><p>Voorwaarden, verzekeringen en Wet DBA zijn bewuste keuzes, geen gaten.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">Zo haal je er alles uit</p>
+    <h2 class="h2">Het programma werkt als je het doet, niet als je het leest.</h2>
+    <div class="steps">
+      <div><h3>Zet één vast uur in je agenda</h3><p>Zelfde dag, zelfde tijd. Een afspraak met je bedrijf die je niet verzet.</p></div>
+      <div><h3>Doe de taak tijdens het lezen</h3><p>Lees je over de zakelijke rekening? Open hem in hetzelfde uur.</p></div>
+      <div><h3>Sla over wat al klaar is</h3><p>De startcheck zet je in de juiste week. Je hoeft niets dubbel te doen.</p></div>
+      <div><h3>Beantwoord de vrijdagvraag</h3><p>Ook als het tegenzat. Juist dan krijg je de tip die je verder helpt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="vergelijk">
+  <div class="wrap">
+    <p class="kick">Waarom ZZP Kickstart</p>
+    <h2 class="h2">Er is genoeg informatie. Er is geen volgorde.</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th class="me">ZZP Kickstart</th><th>Zelf googelen</th><th>Gratis starters­webinars</th><th>Boekhouder</th><th>Uitgebreide cursus</th></tr></thead>
+        <tbody>
+          <tr><td>Wat je deze week moet doen</td><td class="me"><span class="y">✓</span></td><td><span class="n">✗</span></td><td><span class="n">✗</span></td><td><span class="h">soms</span></td><td><span class="h">soms</span></td></tr>
+          <tr><td>Afgestemd op jouw situatie</td><td class="me"><span class="y">✓</span></td><td><span class="n">✗</span></td><td><span class="n">✗</span></td><td><span class="y">✓</span></td><td><span class="n">✗</span></td></tr>
+          <tr><td>Sjablonen om meteen te gebruiken</td><td class="me"><span class="y">✓</span></td><td><span class="h">los</span></td><td><span class="n">✗</span></td><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>Iemand die je bij de les houdt</td><td class="me"><span class="y">✓</span></td><td><span class="n">✗</span></td><td><span class="n">✗</span></td><td><span class="n">✗</span></td><td><span class="h">soms</span></td></tr>
+          <tr><td>Ook merk, website en klanten</td><td class="me"><span class="y">✓</span></td><td><span class="h">los</span></td><td><span class="h">deels</span></td><td><span class="n">✗</span></td><td><span class="h">deels</span></td></tr>
+          <tr><td>Persoonlijk fiscaal advies</td><td class="me"><span class="n">✗</span></td><td><span class="n">✗</span></td><td><span class="n">✗</span></td><td><span class="y">✓</span></td><td><span class="n">✗</span></td></tr>
+          <tr><td>Kosten</td><td class="me">eenmalig, laag</td><td>je avonden</td><td>gratis</td><td>per uur</td><td>vaak honderden euro's</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="honest">Eerlijk is eerlijk: ZZP Kickstart vervangt je boekhouder niet. Het zorgt dat je met een opgeruimde administratie en de juiste vragen bij hem aankomt, en dus minder uren nodig hebt.</p>
+  </div>
+</section>
+
+<section class="band" id="2027">
+  <div class="wrap">
+    <p class="kick">Nieuw in 2027</p>
+    <h2 class="h2">De regels voor zzp'ers veranderen snel. ZZP Kickstart loopt mee.</h2>
+    <div class="law">
+      <div><b>€ 900</b><h3>Zelfstandigenaftrek 2027</h3><p>Was € 1.200 in 2026. Reken je tarief dus niet op aftrekposten.</p><a href="#bronnen">Bron 1</a></div>
+      <div><b>€ 39 per uur</b><h3>Rechtsvermoeden in 2027</h3><p>Sinds 31 december 2026 wordt onder dit uurtarief een arbeidsovereenkomst vermoed. In 2027 ligt de grens op € 39. Je tarief is dus ook een juridische keuze.</p><a href="#bronnen">Bron 2</a></div>
+      <div><b>Handhaving</b><h3>Wet DBA</h3><p>Sinds 2025 handhaaft de Belastingdienst weer op schijnzelfstandigheid. Nieuwe modelovereenkomsten worden niet meer beoordeeld.</p><a href="#bronnen">Bron 2</a></div>
+      <div><b>€ 10</b><h3>Startersaftrek 2027</h3><p>Was € 2.123 in 2026. Naar verwachting verdwijnt hij op 1 januari 2028.</p><a href="#bronnen">Bron 3</a></div>
+      <div><b>Geen datum</b><h3>Verplichte AOV</h3><p>Het wetsvoorstel ligt bij de Tweede Kamer en heeft nog geen ingangsdatum. Je eigen keuze maken blijft dus nodig.</p><a href="#bronnen">Bron 4</a></div>
+      <div><b>€ 20.000</b><h3>Grens van de KOR</h3><p>Onder deze jaaromzet kun je de btw-vrijstelling kiezen. Aanmelden doe je uiterlijk vier weken vooraf. Meld je je af, dan mag je de rest van dat jaar en het jaar erna niet meedoen.</p><a href="#bronnen">Bron 5</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <p class="kick">Tien regels die starters vaak missen</p>
+    <h2 class="h2">Rechtstreeks van de Belastingdienst, de KvK en het Ondernemersplein.</h2>
+    <ol class="tips">
+      <li><span>Reserveer een deel van je winst voor inkomstenbelasting en Zvw-bijdrage, en de btw daar los van.</span></li>
+      <li><span>Stuur je factuur uiterlijk de 15e van de maand na de levering.</span></li>
+      <li><span>Vraag zelf een voorlopige aanslag aan als je dit jaar start en winst verwacht.</span></li>
+      <li><span>Houd je uren bij vanaf dag één. Voor het urencriterium telt 1.225 uur per jaar.</span></li>
+      <li><span>Doe je btw-aangifte ook als je niets omzette, meestal per kwartaal.</span></li>
+      <li><span>Zet je btw-id op facturen en je website, nooit je omzetbelastingnummer: daar zit je BSN in.</span></li>
+      <li><span>Reken eerst uit of de KOR je iets oplevert. Je kunt dan geen btw terugvragen op aankopen.</span></li>
+      <li><span>Geef je algemene voorwaarden vóór de overeenkomst aan je klant. Deponeren bij de KvK vervangt dat niet.</span></li>
+      <li><span>Registreer je domeinnaam eerst bij SIDN en schrijf je daarna pas in bij de KvK.</span></li>
+      <li><span>Bewaar je administratie zeven jaar.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="prijs">
+  <div class="wrap">
+    <p class="kick">Begin klein</p>
+    <h2 class="h2">Eerst kijken waar je staat. Dan pas beslissen.</h2>
+    <div class="price">
+      <div><h3>Startcheck</h3><div class="amt">€ 0</div><ul><li>Zes vragen, twee minuten</li><li>Je startweek en je eerste drie stappen</li><li>Wat je al goed hebt geregeld</li></ul><a class="btn2" href="#startcheck">Doe de startcheck</a></div>
+      <div class="best"><h3>ZZP Kickstart</h3><div class="amt">€ 149 <small>eenmalig</small></div><ul><li>Alle twaalf weekmodules en 36 taken</li><li>Zes sjablonen en de wel-en-niet-gids</li><li>Regelingencheck</li><li>Check-in elke vrijdag</li><li>Kwartaalafsluiting met stappenplan</li></ul><a class="btn acc" href="#startcheck">Begin met de startcheck</a></div>
+      <div><h3>ZZP Kickstart + boekhouder</h3><div class="amt">€ 299 <small>eenmalig</small></div><ul><li>Alles uit ZZP Kickstart</li><li>Eén gesprek met een boekhouder in week 4</li><li>Een check van je eerste btw-aangifte</li></ul><a class="btn2" href="#startcheck">Begin met de startcheck</a></div>
+    </div>
+    <div class="guar"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l12 5v9c0 8-5.5 13.5-12 16C11.5 30.5 6 25 6 17V8Z" fill="#ff5a1f"/><path d="M12 18l4 4 8-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><p><b>Twee weken op proef.</b> Merk je na week 2 dat het niets voor je is, dan krijg je je geld terug. Zonder vragen.</p></div>
+    <p class="sample">Prijzen, pakketten en garantie zijn voorbeelden om te testen, nog geen aanbod.</p>
+  </div>
+</section>
+
+<section class="band alt" id="vragen">
+  <div class="wrap">
+    <p class="kick">Veelgestelde vragen</p>
+    <h2 class="h2">Twijfel je nog?</h2>
+    <div class="faq">
+      <details><summary>Ik heb nog helemaal niets geregeld. Is het dan te vroeg?</summary><p>Nee, dat is het beste moment. Je begint in week 1, met je naam, je domein en je tarief, nog vóór je inschrijving bij de KvK.</p></details>
+      <details><summary>Ik ben al een tijdje bezig. Heb ik er dan nog iets aan?</summary><p>De startcheck vinkt af wat je al hebt en zet je in de week waar het nog misgaat. Veel mensen die al gestart zijn, missen een belastingrekening, urenregistratie of voorwaarden.</p></details>
+      <details><summary>Ik begin naast mijn baan. Werkt dat?</summary><p>Ja. Eén uur per week past naast een baan. Let wel: naast loondienst haal je het urencriterium vaak niet, en dat verandert welke aftrekposten voor je gelden. Dat staat in week 4.</p></details>
+      <details><summary>Ik heb al een boekhouder.</summary><p>Mooi. ZZP Kickstart regelt de dingen waar een boekhouder niet bij is: je tarief, je voorwaarden, je website en je eerste klanten. En je administratie komt opgeruimder binnen.</p></details>
+      <details><summary>Is dit belastingadvies?</summary><p>Nee. ZZP Kickstart legt uit, zet op volgorde en zegt wat je moet checken. Voor persoonlijk fiscaal advies ga je naar een boekhouder of de Belastingdienst.</p></details>
+      <details><summary>Hoeveel tijd kost het echt?</summary><p>Reken op één uur per week. Sommige weken zijn sneller, zoals de inschrijving. De week van je website kan langer duren, en die mag je uitsmeren.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>Over twaalf weken heb je dit gewoon geregeld.</h2>
+    <p>Begin met twee minuten. Je ziet direct waar je staat, wat je al goed hebt gedaan en wat je eerste stap is.</p>
+    <a class="btn acc" href="#startcheck">Doe de gratis startcheck</a>
+  </div>
+</section>
+
+<section class="band" id="bronnen" style="padding-block:40px">
+  <div class="wrap src">
+    <b>Bronnen</b>: alleen officiële bronnen, nagelezen op 19 december 2026. Bedragen gelden voor 2027.
+    <ol>
+      <li><a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek">Belastingdienst, ondernemersaftrek en investeringsaftrek 2027</a> (zelfstandigenaftrek, startersaftrek, mkb-winstvrijstelling)</li>
+      <li><a href="https://www.rijksoverheid.nl/themas/werk/zelfstandigen-zonder-personeel-zzp/rechtsvermoeden-arbeidsovereenkomst-op-basis-van-uurtarief">Rijksoverheid, rechtsvermoeden arbeidsovereenkomst</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/handhaving">Belastingdienst, handhaving Wet DBA</a> en <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/geen-nieuwe-modelovereenkomsten-meer">Belastingdienst, modelovereenkomsten</a></li>
+      <li><a href="https://ondernemersplein.overheid.nl/wetswijzigingen/startersaftrek-gaat-omlaag-en-verdwijnt/">Ondernemersplein, startersaftrek gaat omlaag en verdwijnt</a></li>
+      <li><a href="https://ondernemersplein.overheid.nl/wetswijzigingen/zelfstandigen-verplicht-verzekerd-tegen-arbeidsongeschiktheid/">Ondernemersplein, verplichte AOV</a> en <a href="https://www.tweedekamer.nl/kamerstukken/wetsvoorstellen/detail?qry=wetsvoorstel%3A36912&amp;cfg=wetsvoorsteldetails">Tweede Kamer, wetsvoorstel 36912</a></li>
+      <li><a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/kor-voorwaarden">Belastingdienst, KOR-voorwaarden</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/aanmelden-kor">aanmelden</a> en <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/afmelden-kor">afmelden</a></li>
+      <li>Tien regels: Belastingdienst over <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/reserveer-geld-om-uw-belastingen-te-betalen/">geld reserveren</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-zou-ik-een-voorlopige-aanslag-aanvragen">de voorlopige aanslag</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium">het urencriterium</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/">facturen</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/btw-aangifte-waar-moet-u-aan-denken/btw-aangifte-waar-moet-u-aan-denken">de btw-aangifte</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/gebruik-vanaf-1-januari-2020-uw-nieuwe-btw-identificatienummer">het btw-id</a> en <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/administratie/hoelang-moet-u-gegevens-bewaren">de bewaarplicht</a>; <a href="https://ondernemersplein.overheid.nl/bedrijfsvoering/juridische-zaken/algemene-voorwaarden-opstellen/">Ondernemersplein, algemene voorwaarden</a>; <a href="https://www.kvk.nl/starten/alles-wat-je-moet-weten-over-een-bedrijfsnaam-kiezen/">KvK, bedrijfsnaam en domein</a></li>
+      <li>Aantal starters: <a href="https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86283NED/table">CBS StatLine, bedrijfsoprichtingen</a>, derde kwartaal 2026, per maand afgerond</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">ZZP Kickstart geeft uitleg en volgorde, geen fiscaal of juridisch advies. Bedragen gelden voor 2027 en veranderen elk jaar: check ze bij de Belastingdienst, de KvK of het Ondernemersplein.</div>
+</footer>
+</div>
+
+<div id="formview" class="fv" hidden>
+  <div class="fhead"><a class="logo" href="#top"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#141414" stroke-width="2"/><path d="M13 1a12 12 0 0 1 12 12H13Z" fill="#ff5a1f"/></svg>ZZP Kickstart</a><a href="#top">← Terug naar de site</a></div>
+  <div class="band" style="padding-top:8px">
+    <div class="fwrap">
+      <form class="card" id="fc" novalidate>
+        <div id="ask">
+          <div class="fprog"><span id="fcount">Vraag 1 van 6</span><div><i id="fbar"></i></div></div>
+
+          <fieldset data-s="0"><legend>Wat voor werk ga je doen?</legend><p class="fhint">Kies wat het meest in de buurt komt.</p>
+            <div class="opts" id="o-beroep"></div>
+            <div class="fld" style="margin-top:18px"><label for="omschrijving">In een paar woorden (optioneel)</label><input id="omschrijving" placeholder="Bijvoorbeeld: personal trainer voor vrouwen na de zwangerschap"></div>
+          </fieldset>
+
+          <fieldset data-s="1" hidden><legend>Waar sta je nu?</legend><p class="fhint">Zo weten we of je bij week 1 begint of verderop.</p>
+            <div class="opts" id="o-fase"></div>
+            <p class="sublabel">En daarnaast?</p>
+            <div class="opts" id="o-naast"></div>
+          </fieldset>
+
+          <fieldset data-s="2" hidden><legend>Wat heb je al geregeld?</legend><p class="fhint">Vink alles aan wat klaar is. Dat hoef je straks niet meer te doen.</p>
+            <div class="opts" id="o-admin"></div>
+          </fieldset>
+
+          <fieldset data-s="3" hidden><legend>Hoe staat het met je merk en marketing?</legend><p class="fhint">Ook hier: vink aan wat er al is.</p>
+            <div class="opts" id="o-merk"></div>
+            <p class="sublabel">Voor wie werk je vooral?</p>
+            <div class="opts" id="o-klant"></div>
+          </fieldset>
+
+          <fieldset data-s="4" hidden><legend>Waar lig je het meest wakker van?</legend><p class="fhint">Daar leggen we in je overzicht de nadruk op.</p>
+            <div class="opts" id="o-zorg"></div>
+          </fieldset>
+
+          <fieldset data-s="5" hidden><legend>Waar mogen we je startoverzicht heen sturen?</legend><p class="fhint">Je ziet het hierna ook meteen op je scherm.</p>
+            <div class="fld"><label for="voornaam">Voornaam</label><input id="voornaam" autocomplete="given-name"></div>
+            <div class="fld"><label for="email">E-mailadres</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
+            <label class="cons"><input type="checkbox" id="akkoord"><span>Ik vind het goed dat ZZP Kickstart mijn antwoorden bewaart en me over het programma mailt. Afmelden kan altijd.</span></label>
+          </fieldset>
+
+          <p class="fmsg" id="fmsg" aria-live="polite"></p>
+          <div class="fnav"><button type="button" class="btn2" id="prev" hidden>Vorige</button><button type="submit" class="btn" id="next">Volgende</button></div>
+        </div>
+        <div class="res" id="res" hidden aria-live="polite"></div>
+      </form>
+      <ul class="trust"><li>Gratis en vrijblijvend</li><li>Geen BSN of bankgegevens nodig</li><li>Uitleg, geen belastingadvies</li></ul>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HUB=(document.querySelector('meta[name="hub-url"]')?.content||"").replace(/\/$/,"");
+document.querySelectorAll("[data-hub]").forEach(a=>a.href=HUB+"/"+a.dataset.hub);
+const OPT={
+ beroep:["radio",[["zorg","Zorg en welzijn"],["coach","Coaching en training"],["creatief","Creatief en media"],["bouw","Bouw, techniek en klussen"],["it","IT en advies"],["anders","Iets anders"]]],
+ fase:["radio",[["orient","Ik oriënteer me nog"],["binnen3","Ik start binnen drie maanden"],["net","Net gestart, korter dan een half jaar"],["langer","Langer bezig, ik wil het op orde"]]],
+ naast:["radio",[["baan","Ik houd (deels) mijn baan"],["fulltime","Ik ga fulltime voor mezelf"],["uitkering","Ik start vanuit een uitkering"]]],
+ admin:["checkbox",[["kvk","Ingeschreven bij de KvK"],["btwid","Btw-id gevonden en KOR-keuze gemaakt"],["rekening","Zakelijke rekening geopend"],["boekhouding","Boekhoudpakket gekozen"],["uren","Ik houd mijn uren bij"],["apart","Ik zet geld apart voor belasting"],["aov","Keuze gemaakt over arbeidsongeschiktheid"],["voorwaarden","Algemene voorwaarden klaar"]]],
+ merk:["checkbox",[["naam","Naam gecheckt bij de KvK en BOIP"],["domein","Domeinnaam geregistreerd"],["logo","Logo"],["website","Website"],["google","Google-bedrijfsprofiel"],["privacy","Privacyverklaring"],["social","Actief op één social kanaal"]]],
+ klant:["radio",[["bedrijven","Vooral bedrijven"],["particulieren","Vooral particulieren"],["beide","Allebei"]]],
+ zorg:["radio",[["belasting","Belasting en wat ik apart moet zetten"],["admin","Mijn administratie"],["klanten","Genoeg klanten vinden"],["verzekering","Verzekeringen en ziek worden"],["prijs","Wat ik moet vragen"],["regels","Regels zoals Wet DBA"]]]
+};
+const STEP=[["beroep"],["fase","naast"],["admin"],["merk","klant"],["zorg"],[]];
+const REQ=[["beroep"],["fase","naast"],[],["klant"],["zorg"],[]];
+const TASK={
+ naam:[1,"Check je naam in de Naamchecker van de KvK (handelsregister en merken tegelijk)"],
+ domein:[1,"Registreer je domeinnaam, nog vóór je KvK-inschrijving"],
+ kvk:[2,"Schrijf je in bij de KvK"],
+ btwid:[2,"Zoek je btw-id op in Mijn Belastingdienst Zakelijk en reken uit of de KOR je iets oplevert"],
+ rekening:[3,"Open een zakelijke rekening en een aparte spaarrekening voor belasting"],
+ boekhouding:[3,"Kies één boekhoudpakket en koppel het aan je bank"],
+ uren:[4,"Houd vanaf vandaag je uren bij"],
+ apart:[4,"Zet van elke betaling een vast percentage apart en vraag een voorlopige aanslag aan"],
+ aov:[5,"Maak een bewuste keuze over arbeidsongeschiktheid: AOV, broodfonds of eigen buffer"],
+ voorwaarden:[6,"Stel algemene voorwaarden op en geef ze vóór de opdracht aan je klant"],
+ logo:[8,"Laat een eenvoudig logo maken dat ook klein goed leesbaar is"],
+ website:[8,"Zet een website van één pagina live, met je aanbod en contact"],
+ google:[8,"Maak je Google-bedrijfsprofiel en vraag je eerste klanten om een review"],
+ privacy:[8,"Zet een privacyverklaring op je website"],
+ social:[9,"Kies één kanaal waar je klanten zitten en post daar elke week"]
+};
+const ZORG={belasting:"Week 4 is voor jou de belangrijkste: daar regel je je belastingrekening en voorlopige aanslag, zodat er geen grote rekening achteraf komt.",admin:"Week 3 haalt de meeste stress weg: één pakket, gekoppeld aan je bank, en een vaste plek voor bonnen.",klanten:"In week 1 scherp je je aanbod en in week 8 en 9 zorg je dat klanten je vinden. Dat begint klein, met je eigen netwerk.",verzekering:"In week 5 zet je AOV, broodfonds en een eigen buffer naast elkaar. De verplichte AOV heeft nog geen ingangsdatum, dus de keuze ligt nu bij jou.",prijs:"In week 1 reken je je tarief uit met belasting, buffer en vrije weken erin. Te laag beginnen is de duurste fout.",regels:"In week 6 leg je je voorwaarden en opdrachten zo vast dat ze passen bij de Wet DBA."};
+
+let st={step:0,a:{},done:false};
+
+for(const [k,[type,list]] of Object.entries(OPT))$("o-"+k).innerHTML=list.map(([v,t])=>`<div class="opt"><input type="${type}" name="${k}" id="${k}-${v}" value="${v}"><label for="${k}-${v}">${esc(t)}</label></div>`).join("");
+
+function readAll(){
+ for(const [k,[type]] of Object.entries(OPT)){const v=[...document.querySelectorAll(`input[name=${k}]:checked`)].map(e=>e.value);st.a[k]=type==="radio"?(v[0]||""):v}
+ for(const k of["omschrijving","voornaam","email"])st.a[k]=$(k).value;
+ st.a.akkoord=$("akkoord").checked;
+}
+function drawForm(){
+ $("ask").hidden=st.done;$("res").hidden=!st.done;
+ if(st.done){result();return}
+ document.querySelectorAll("fieldset[data-s]").forEach(f=>f.hidden=+f.dataset.s!==st.step);
+ $("fcount").textContent=`Vraag ${st.step+1} van 6`;
+ $("fbar").style.width=((st.step+1)/6*100)+"%";
+ $("prev").hidden=st.step===0;
+ $("next").textContent=st.step===5?"Toon mijn startoverzicht":"Volgende";
+ $("fmsg").textContent="";
+}
+function plan(){
+ const a=st.a,done=new Set([...(a.admin||[]),...(a.merk||[])]);
+ const keys=Object.keys(TASK),open=keys.filter(k=>!done.has(k)).sort((x,y)=>TASK[x][0]-TASK[y][0]);
+ const week=open.length?TASK[open[0]][0]:9;
+ return{n:keys.length-open.length,tot:keys.length,week,first:open.slice(0,3)};
+}
+// De antwoorden gaan mee naar de hub, zodat niemand de startcheck twee keer invult.
+function hubLink(){
+ return HUB+"/#/startcheck?d="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(st.a)))));
+}
+function result(){
+ const a=st.a,p=plan(),warn=[];
+ if(a.naast==="baan")warn.push("Naast een baan haal je het urencriterium van 1.225 uur vaak niet. Dan gelden de zelfstandigenaftrek en startersaftrek niet voor je, de mkb-winstvrijstelling wel.");
+ if(a.naast==="uitkering")warn.push("Start je vanuit de bijstand? Vraag je gemeente naar het Bbz: een voorbereidingsjaar met behoud van uitkering, en eventueel een lening voor bedrijfskapitaal.");
+ if(a.klant!=="particulieren")warn.push("Werk je voor bedrijven? In 2027 wordt onder € 39 per uur een arbeidsovereenkomst vermoed. Neem dat mee in je tarief.");
+ const name=a.voornaam?.trim();
+ $("res").innerHTML=`<p class="kick">Je startoverzicht</p><h2>${name?esc(name)+", j":"J"}e begint in week ${p.week}.</h2>
+ <div class="big"><b>${p.n}/${p.tot}</b><p>basiszaken heb je al geregeld. ${p.n>=5?"Dat is een stevige voorsprong.":p.n>0?"Een goed begin: die hoef je niet meer te doen.":"Prima: je begint met een schone lei, in de goede volgorde."}</p></div>
+ <p><b>Jouw eerste drie stappen</b></p>
+ <ul class="rlist">${p.first.map(k=>`<li><span>Week ${TASK[k][0]}</span>${esc(TASK[k][1])}</li>`).join("")||"<li><span>Week 9</span>Alles staat. Tijd voor je eerste klanten en je kwartaalafsluiting.</li>"}</ul>
+ ${a.zorg?`<p class="warn"><b>Waar jij wakker van ligt:</b> ${esc(ZORG[a.zorg])}</p>`:""}
+ ${warn.map(w=>`<p class="warn">${esc(w)}</p>`).join("")}
+ <p class="saved">Maak je account om je overzicht te bewaren en je eerste week te openen. Je krijgt een code per mail, een wachtwoord is niet nodig.</p>
+ <div class="fnav"><button type="button" class="btn2" id="again">Pas mijn antwoorden aan</button><a class="btn acc" href="${esc(hubLink())}">Maak mijn account en begin</a></div>`;
+ $("again").onclick=()=>{st.done=false;st.step=0;drawForm()};
+}
+$("fc").addEventListener("change",readAll);
+$("fc").addEventListener("input",readAll);
+$("fc").addEventListener("submit",e=>{
+ e.preventDefault();readAll();
+ const miss=REQ[st.step].filter(k=>!st.a[k]);
+ if(miss.length){$("fmsg").textContent="Kies een antwoord om verder te gaan.";return}
+ if(st.step===5){
+  if(!st.a.voornaam.trim()){$("fmsg").textContent="Vul je voornaam in.";$("voornaam").focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.a.email.trim())){$("fmsg").textContent="Dit e-mailadres lijkt niet te kloppen.";$("email").focus();return}
+  if(!st.a.akkoord){$("fmsg").textContent="Vink aan dat we je antwoorden mogen bewaren.";return}
+  st.done=true;drawForm();return;
+ }
+ st.step++;drawForm();
+ document.querySelector(`fieldset[data-s="${st.step}"] legend`)?.scrollIntoView({block:"nearest"});
+});
+$("prev").addEventListener("click",()=>{readAll();st.step=Math.max(0,st.step-1);drawForm()});
+
+function route(){
+ const f=location.hash==="#startcheck";
+ $("sales").hidden=f;$("formview").hidden=!f;
+ if(f)window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+drawForm();route();
+}
+</script>
+</body>
+</html>
