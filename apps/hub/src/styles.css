@@ -228,3 +228,8 @@ p { margin: 0; }
 .hulp .totaal { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; font-weight: 600; }
 .linkknop { border: 0; background: none; padding: 0; color: var(--acc); font-weight: 600; font-size: 14px; cursor: pointer; text-align: left; }
 .calc1 { display: grid; gap: 0; }
+.hulp.vast { border-style: solid; background: #fff; }
+.segment { display: inline-flex; justify-self: end; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+.segment button { border: 0; background: #fff; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+.segment button.on { background: var(--ink); color: #fff; }
+.hulp .rij:has(.segment) { grid-template-columns: 1fr auto; }

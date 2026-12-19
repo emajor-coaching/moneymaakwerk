@@ -50,6 +50,14 @@ export const TOOL_UITLEG: Record<string, ToolUitleg> = {
       "Je betaalt dan in maandelijkse termijnen, in plaats van achteraf in één keer.",
     ],
   },
+  "https://www.google.com/business/": {
+    wat: "Google Bedrijfsprofiel: je gratis vermelding in Google Zoeken en Maps, met je openingstijden, contact en reviews.",
+    letOp: [
+      "Google vraagt je je bedrijf te verifiëren, bijvoorbeeld met een code of een korte video.",
+      "Werk je vanuit huis? Je kunt je adres verbergen en een werkgebied opgeven.",
+      "Gebruik precies dezelfde naam, hetzelfde adres en telefoonnummer als bij de KvK en op je website.",
+    ],
+  },
   "https://www.boip.int/nl/merkcheck": {
     wat: "De Merkcheck van BOIP zoekt in het merkenregister voor de Benelux.",
     letOp: [

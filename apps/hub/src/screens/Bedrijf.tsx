@@ -1,7 +1,7 @@
-import { TAKEN } from "../content/program";
+import { TAKEN, type BedrijfVeld } from "../content/program";
 import { useApp } from "../lib/app";
 
-const RIJEN: [key: "naam" | "domein" | "tarief" | "aanbod" | "ondernemerscheck" | "kvk" | "btwid" | "kor", label: string][] = [
+const RIJEN: [key: BedrijfVeld, label: string][] = [
   ["naam", "Bedrijfsnaam"],
   ["domein", "Domeinnaam"],
   ["aanbod", "Aanbod"],
@@ -10,13 +10,18 @@ const RIJEN: [key: "naam" | "domein" | "tarief" | "aanbod" | "ondernemerscheck" 
   ["kvk", "KvK-nummer"],
   ["btwid", "Btw-id"],
   ["kor", "KOR-keuze"],
+  ["boekhouding", "Boekhoudpakket"],
+  ["reservering", "Per maand naar je belastingrekening"],
+  ["aov", "Keuze bij ziekte"],
+  ["website", "Website"],
+  ["kanaal", "Kanaal voor klanten"],
 ];
 
 /** Alles wat je in de taken invult, op één plek. Dit vult straks de sjablonen. */
 export function Bedrijf() {
   const { data } = useApp();
   const b = data.profiel.bedrijf;
-  const bron = (k: string) => TAKEN.find((t) => t.veld?.key === k || (k === "aanbod" && t.hulpmiddel === "aanbod") || (k === "tarief" && t.hulpmiddel === "tarief"));
+  const bron = (k: string) => TAKEN.find((t) => t.veld?.key === k || (k === "aanbod" && t.hulpmiddel === "aanbod") || (k === "tarief" && t.hulpmiddel === "tarief") || (k === "reservering" && t.hulpmiddel === "reserveren"));
   return (
     <div style={{ maxWidth: 680 }}>
       <div className="hello">

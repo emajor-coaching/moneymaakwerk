@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BegrippenLijst, Disclaimer, Ext, Info } from "../components/ui";
 import { begrippenIn } from "../content/begrippen";
 import { TOOL_UITLEG } from "../content/tools";
+import { HULPMIDDELEN } from "../content/program";
 import { useApp } from "../lib/app";
 import { isKlaar, taak } from "../lib/ritme";
 
@@ -48,7 +49,7 @@ export function TaakScherm({ id }: { id: string }) {
         <div className="block row wrap">
           {t.hulpmiddel && (
             <a className="btn acc" href={`#/hulp/${t.hulpmiddel}`}>
-              {t.hulpmiddel === "tarief" ? "Open de tariefcalculator" : "Schrijf je aanbodzin"}
+              {HULPMIDDELEN[t.hulpmiddel].knop}
             </a>
           )}
           {t.knop && (

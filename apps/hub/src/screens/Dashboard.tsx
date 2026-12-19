@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bar, CheckKnop, Disclaimer, Ext } from "../components/ui";
-import { week, type Taak } from "../content/program";
+import { week, type Taak, HULPMIDDELEN } from "../content/program";
 import { useApp } from "../lib/app";
 import { isKlaar, isoDatum, overzicht, taak as vindTaak, vandaag, type Overzicht } from "../lib/ritme";
 import type { Checkin } from "../lib/types";
@@ -24,7 +24,7 @@ function TaakRij({ t, toonWeek }: { t: Taak; toonWeek?: boolean }) {
         <span className="meta">
           {toonWeek && `Week ${t.week} · `}
           {doorStartcheck ? "al geregeld volgens je startcheck" : `${t.minuten} min`}
-          {!klaar && t.hulpmiddel && (t.hulpmiddel === "tarief" ? " · met rekenhulp" : " · met invulhulp")}
+          {!klaar && t.hulpmiddel && ` · ${HULPMIDDELEN[t.hulpmiddel].soort}`}
         </span>
       </a>
       <a className="chev" href={`#/taak/${t.id}`} aria-hidden="true" tabIndex={-1}>

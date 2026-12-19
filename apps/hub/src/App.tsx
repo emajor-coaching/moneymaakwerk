@@ -14,6 +14,8 @@ import { TaakScherm } from "./screens/TaakScherm";
 import { Programma } from "./screens/Programma";
 import { Bedrijf } from "./screens/Bedrijf";
 import { Account } from "./screens/Account";
+import { Kor } from "./screens/Kor";
+import { Reserveren } from "./screens/Reserveren";
 import { Tarief } from "./screens/Tarief";
 import { Aanbod } from "./screens/Aanbod";
 
@@ -128,6 +130,8 @@ export default function App() {
   else if (p0 === "account") scherm = <Account />;
   else if (p0 === "hulp" && p1 === "tarief") scherm = <Tarief />;
   else if (p0 === "hulp" && p1 === "aanbod") scherm = <Aanbod />;
+  else if (p0 === "hulp" && p1 === "kor") scherm = <Kor />;
+  else if (p0 === "hulp" && p1 === "reserveren") scherm = <Reserveren />;
   else scherm = <Dashboard />;
 
   return (
