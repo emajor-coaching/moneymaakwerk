@@ -77,6 +77,13 @@ export const WEKEN: Week[] = [
 
 const L = {
   ondernemerscheck: { label: "OndernemersCheck", url: "https://www.belastingdienst.nl/ondernemerscheck" },
+  // Directe tools en loketten voor de knoppen. Een knop gaat altijd naar de plek waar je het regelt.
+  naamchecker: { label: "Open de KvK Naamchecker", url: "https://www.kvk.nl/starten/naamchecker/tool/#/nl" },
+  domeincheck: { label: "Check of je domein vrij is (SIDN)", url: "https://www.sidn.nl/whois/" },
+  kvkOnline: { label: "Inschrijven bij de KvK (met DigiD)", url: "https://www.kvk.nl/mijninschrijvingen/" },
+  mijnZakelijk: { label: "Naar Mijn Belastingdienst Zakelijk", url: "https://mijnzakelijk.belastingdienst.nl/onp" },
+  vaAanvragen: { label: "Voorlopige aanslag aanvragen (DigiD)", url: "https://mijn.belastingdienst.nl/mbd-pmb/pmb.html?dl=inkomstenbelasting&tab=va" },
+  merkcheck: { label: "Open de BOIP Merkcheck", url: "https://www.boip.int/nl/merkcheck" },
   handelsnaam: { label: "KvK, handelsnaam en merknaam", url: "https://www.kvk.nl/starten/wat-is-het-verschil-tussen-handelsnaam-en-merknaam/" },
   bedrijfsnaam: { label: "KvK, bedrijfsnaam kiezen", url: "https://www.kvk.nl/starten/alles-wat-je-moet-weten-over-een-bedrijfsnaam-kiezen/" },
   domein: { label: "Ondernemersplein, domeinnaam", url: "https://ondernemersplein.overheid.nl/domeinnaam-registreren/" },
@@ -176,8 +183,8 @@ export const TAKEN: Taak[] = [
     titel: "Check je bedrijfsnaam",
     minuten: 15,
     waarom: "Gebruikt iemand anders je naam al als handelsnaam of merk, dan loop je het risico dat je later moet veranderen.",
-    stappen: ["Zoek je naam op in het handelsregister van de KvK.", "Zoek hem ook op als merk.", "Twijfel je? Kies een naam die duidelijk anders is.", "Noteer je naam hieronder."],
-    knop: { label: "Naam checken bij de KvK", url: L.handelsnaam.url },
+    stappen: ["Zoek je naam op in de Naamchecker: die zoekt in het handelsregister en het merkenregister tegelijk.", "Twijfel je? Kies een naam die duidelijk anders is.", "Noteer je naam hieronder."],
+    knop: L.naamchecker,
     bronnen: [L.handelsnaam, L.bedrijfsnaam],
     klaarAls: "Je naam is gecheckt en genoteerd.",
     veld: { key: "naam", label: "Bedrijfsnaam", placeholder: "Bijvoorbeeld: Studio Noord" },
@@ -188,8 +195,8 @@ export const TAKEN: Taak[] = [
     titel: "Registreer je domeinnaam",
     minuten: 15,
     waarom: "Doe dit vóór je inschrijving bij de KvK. Daarna is je naam openbaar en kan iemand anders het domein vastleggen.",
-    stappen: ["Kies een domein dat op je bedrijfsnaam lijkt.", "Registreer het bij een registrar naar keuze.", "Noteer het domein hieronder."],
-    knop: { label: "Uitleg domeinnaam registreren", url: L.domein.url },
+    stappen: ["Kies een domein dat op je bedrijfsnaam lijkt en check of het vrij is.", "Registreer het bij een registrar naar keuze.", "Noteer het domein hieronder."],
+    knop: L.domeincheck,
     bronnen: [L.domein, L.bedrijfsnaam],
     klaarAls: "Je domein staat op jouw naam.",
     veld: { key: "domein", label: "Domeinnaam", placeholder: "studionoord.nl" },
@@ -219,7 +226,7 @@ export const TAKEN: Taak[] = [
     minuten: 20,
     waarom: "Met je inschrijving krijg je je KvK-nummer en je btw-nummers.",
     stappen: ["Maak een afspraak of schrijf je online in.", `Betaal de eenmalige inschrijfvergoeding van ${bedragJaar("kvk_inschrijving")}.`, "Noteer je KvK-nummer."],
-    knop: L.inschrijven,
+    knop: L.kvkOnline,
     bronnen: [L.inschrijven, L.inschrijfvergoeding],
     klaarAls: "Je KvK-nummer staat genoteerd.",
     veld: { key: "kvk", label: "KvK-nummer", placeholder: "12345678" },
@@ -230,8 +237,8 @@ export const TAKEN: Taak[] = [
     titel: "Zoek je btw-id op",
     minuten: 10,
     waarom: "Alleen je btw-id hoort op facturen en je website. Je omzetbelastingnummer bevat je BSN.",
-    stappen: ["Zoek je btw-id op in de brief van de Belastingdienst of in Mijn Belastingdienst Zakelijk.", "Noteer alleen het btw-id, niet je omzetbelastingnummer."],
-    knop: L.btwnummers,
+    stappen: ["Zoek je btw-id op in de brief van de Belastingdienst, of log in bij Mijn Belastingdienst Zakelijk.", "Noteer alleen het btw-id, niet je omzetbelastingnummer."],
+    knop: L.mijnZakelijk,
     bronnen: [L.btwnummers],
     klaarAls: "Je btw-id staat genoteerd.",
     veld: { key: "btwid", label: "Btw-id", placeholder: "NL000000000B01" },
@@ -242,8 +249,8 @@ export const TAKEN: Taak[] = [
     titel: "Beslis over de KOR",
     minuten: 20,
     waarom: `Onder ${bedrag("kor_grens")} omzet per jaar kun je de kleineondernemersregeling kiezen. Je rekent dan geen btw, maar je krijgt ook geen btw terug.`,
-    stappen: ["Reken uit wat je misloopt aan btw-aftrek.", "Meld je minstens 4 weken vooraf aan als je meedoet.", "Afmelden kan, maar daarna mag je de rest van dat jaar en het hele volgende jaar niet meer meedoen."],
-    knop: L.korAan,
+    stappen: ["Reken uit wat je misloopt aan btw-aftrek.", "Doe je mee? Meld je minstens 4 weken vooraf aan in Mijn Belastingdienst Zakelijk.", "Afmelden kan, maar daarna mag je de rest van dat jaar en het hele volgende jaar niet meer meedoen."],
+    knop: L.mijnZakelijk,
     bronnen: [L.korAan, L.korAf],
     klaarAls: "Je KOR-keuze is gemaakt en genoteerd.",
     veld: { key: "kor", label: "Jouw keuze", opties: ["Ik doe mee aan de KOR", "Ik doe niet mee", "Nog aan het uitzoeken"] },
@@ -280,7 +287,7 @@ export const TAKEN: Taak[] = [
   // ---------- Week 4 ----------
   { id: "w4-uren", week: 4, titel: "Begin met je urenregistratie", minuten: 15, waarom: `Voor het urencriterium telt ${bedrag("urencriterium")} per jaar, en meer tijd aan je onderneming dan aan ander werk.`, stappen: ["Kies hoe je je uren bijhoudt.", "Schrijf vandaag je eerste uren op."], knop: L.urencriterium, bronnen: [L.urencriterium], klaarAls: "Je eerste uren staan erin.", melding: (a) => (a.naast === "baan" ? "Naast een baan haal je het urencriterium vaak niet. Check bij de Belastingdienst wat dat voor jouw aftrekposten betekent." : null) },
   { id: "w4-reserveren", week: 4, titel: "Zet een automatische overboeking naar je belastingrekening", minuten: 15, waarom: "Reserveer een deel van je winst voor inkomstenbelasting en Zvw-bijdrage, en de btw los daarvan.", stappen: ["Bereken je bedrag met de reserveringscalculator (komt in fase 2).", "Stel een vaste overboeking in."], knop: L.reserveren, bronnen: [L.reserveren], klaarAls: "De overboeking loopt." },
-  { id: "w4-voorlopig", week: 4, titel: "Vraag een voorlopige aanslag aan", minuten: 15, waarom: "Zo betaal je je belasting in delen, in plaats van in één keer achteraf.", stappen: ["Log in bij Mijn Belastingdienst.", "Vraag de voorlopige aanslag aan met een schatting van je winst."], knop: L.voorlopig, bronnen: [L.voorlopig], klaarAls: "De aanslag is aangevraagd." },
+  { id: "w4-voorlopig", week: 4, titel: "Vraag een voorlopige aanslag aan", minuten: 15, waarom: "Zo betaal je je belasting in delen, in plaats van in één keer achteraf.", stappen: ["Log in bij Mijn Belastingdienst.", "Vraag de voorlopige aanslag aan met een schatting van je winst."], knop: L.vaAanvragen, bronnen: [L.voorlopig], klaarAls: "De aanslag is aangevraagd." },
   { id: "w4-deadlines", week: 4, titel: "Zet je btw-deadlines in je agenda", minuten: 10, waarom: "De btw-aangifte moet uiterlijk de laatste dag van de maand na elk kwartaal binnen zijn, ook als je niets omzette.", stappen: ["Zet vier herinneringen in je agenda."], knop: L.btwAangifte, bronnen: [L.btwAangifte, L.btwAangifteBd], klaarAls: "De deadlines staan in je agenda." },
 
   // ---------- Week 5 ----------
@@ -319,10 +326,10 @@ export const TAKEN: Taak[] = [
   // ---------- Week 11 ----------
   { id: "w11-urencriterium", week: 11, titel: "Check of je het urencriterium haalt", minuten: 15, waarom: `Dat bepaalt de zelfstandigenaftrek (${bedragJaar("zelfstandigenaftrek")}) en de startersaftrek (${bedragJaar("startersaftrek")}).`, stappen: ["Tel je uren op en reken door naar een jaar."], knop: L.ondernemersaftrek, bronnen: [L.ondernemersaftrek], klaarAls: "Je weet of je het haalt." },
   { id: "w11-mkb", week: 11, titel: "Noteer de mkb-winstvrijstelling en de KIA", minuten: 15, waarom: `De mkb-winstvrijstelling is ${bedragJaar("mkb_winstvrijstelling")}. De grensbedragen van de KIA voor 2027 zijn nog niet gepubliceerd.`, stappen: ["Noteer wat voor jou geldt voor je aangifte."], knop: L.mkb, bronnen: [L.mkb, L.ondernemersaftrek], klaarAls: "Het staat genoteerd voor je aangifte." },
-  { id: "w11-extra", week: 11, titel: "Alleen als het voor jou geldt: microkrediet of merk", minuten: 15, waarom: `Een merk bij BOIP kost ${bedrag("boip_merk")} voor één klasse en geldt 10 jaar in de Benelux.`, stappen: ["Sla over als het niet voor jou geldt."], knop: L.merk, bronnen: [L.merk], klaarAls: "Je weet of het voor jou geldt." },
+  { id: "w11-extra", week: 11, titel: "Alleen als het voor jou geldt: microkrediet of merk", minuten: 15, waarom: `Een merk bij BOIP kost ${bedrag("boip_merk")} voor één klasse en geldt 10 jaar in de Benelux.`, stappen: ["Sla over als het niet voor jou geldt."], knop: L.merkcheck, bronnen: [L.merk], klaarAls: "Je weet of het voor jou geldt." },
 
   // ---------- Week 12 ----------
-  { id: "w12-aangifte", week: 12, titel: "Doe je btw-aangifte", minuten: 20, waarom: "Je eerste aangifte, met een stappenplan ernaast.", stappen: ["Log in bij Mijn Belastingdienst Zakelijk.", "Volg het stappenplan."], knop: L.btwAangifteBd, bronnen: [L.btwAangifteBd], klaarAls: "De aangifte is ingediend." },
+  { id: "w12-aangifte", week: 12, titel: "Doe je btw-aangifte", minuten: 20, waarom: "Je eerste aangifte, met een stappenplan ernaast.", stappen: ["Log in bij Mijn Belastingdienst Zakelijk.", "Volg het stappenplan."], knop: L.mijnZakelijk, bronnen: [L.btwAangifteBd], klaarAls: "De aangifte is ingediend." },
   { id: "w12-review", week: 12, titel: "Bekijk je kwartaal", minuten: 20, waarom: "Haal je je minimumtarief, en passen je uren bij je omzet?", stappen: ["Vul de kwartaalreview in."], bronnen: [], klaarAls: "Je kwartaalreview is ingevuld." },
   { id: "w12-doelen", week: 12, titel: "Kies drie doelen voor het volgende kwartaal", minuten: 15, waarom: "Zo gaat het ritme door na week 12.", stappen: ["Stel je tarief en aanbod bij.", "Kies drie doelen."], bronnen: [], klaarAls: "Je plan voor het volgende kwartaal staat." },
 ];
