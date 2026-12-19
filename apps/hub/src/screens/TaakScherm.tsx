@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Disclaimer, Ext } from "../components/ui";
+import { BegrippenLijst, Disclaimer, Ext, Info } from "../components/ui";
+import { begrippenIn } from "../content/begrippen";
+import { TOOL_UITLEG } from "../content/tools";
 import { useApp } from "../lib/app";
 import { isKlaar, taak } from "../lib/ritme";
 
@@ -11,6 +13,8 @@ export function TaakScherm({ id }: { id: string }) {
   const klaar = isKlaar(data.voortgang, t.id);
   const melding = t.melding?.(data.profiel.startcheck);
   const doorStartcheck = data.voortgang[t.id]?.door === "startcheck";
+  const tool = t.knop ? TOOL_UITLEG[t.knop.url] : undefined;
+  const begrippen = begrippenIn(t.titel, t.waarom, ...t.stappen, t.klaarAls, melding ?? "");
 
   return (
     <div className="taskpage">
@@ -54,6 +58,17 @@ export function TaakScherm({ id }: { id: string }) {
           )}
         </div>
       )}
+      {tool && t.knop && (
+        <Info titel={`Over ${t.knop.label.replace(/^(Open de |Naar |Check of je domein vrij is )/, "")}`} label="Wat doe je daar?">
+          <p>{tool.wat}</p>
+          <h5>Waar je op let</h5>
+          <ul>
+            {tool.letOp.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </Info>
+      )}
 
       {t.veld && (
         <form
@@ -89,6 +104,13 @@ export function TaakScherm({ id }: { id: string }) {
         <h3>Klaar als</h3>
         <p>{t.klaarAls}</p>
       </div>
+
+      {begrippen.length > 0 && (
+        <div className="block">
+          <h3>Begrippen in deze taak</h3>
+          <BegrippenLijst lijst={begrippen} />
+        </div>
+      )}
 
       {t.bronnen.length > 0 && (
         <div className="block">
