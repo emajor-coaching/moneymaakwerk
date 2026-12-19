@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
+import type { Begrip } from "../content/begrippen";
 
 export const Logo = ({ size = 26 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 26 26" aria-hidden="true">
@@ -34,3 +35,63 @@ export const Ext = ({ href, children, className }: { href: string; children: Rea
 );
 
 export const Disclaimer = () => <p className="tiny mt24">ZZP Kickstart geeft uitleg en volgorde, geen fiscaal of juridisch advies.</p>;
+
+/** Ronde "i"-knop die een uitlegblok open- en dichtklapt. */
+export function Info({ titel, children, label = "Uitleg" }: { titel: string; children: ReactNode; label?: string }) {
+  const [open, zetOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className={"info" + (open ? " open" : "")}>
+      <button type="button" className="info-knop" aria-expanded={open} aria-controls={id} onClick={() => zetOpen(!open)}>
+        <i aria-hidden="true">i</i>
+        <span>{open ? "Sluit uitleg" : label}</span>
+      </button>
+      {open && (
+        <div className="info-paneel" id={id}>
+          <h4>{titel}</h4>
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Kleine "i" naast een veld of term, met de uitleg eronder. */
+export function VeldInfo({ children, label }: { children: ReactNode; label: string }) {
+  const [open, zetOpen] = useState(false);
+  const id = useId();
+  return (
+    <>
+      <button type="button" className="i-mini" aria-expanded={open} aria-controls={id} aria-label={`Uitleg: ${label}`} onClick={() => zetOpen(!open)}>
+        i
+      </button>
+      {open && (
+        <span className="i-uitleg" id={id}>
+          {children}
+        </span>
+      )}
+    </>
+  );
+}
+
+/** Lijst met begrippen: tik op een term voor de uitleg. */
+export function BegrippenLijst({ lijst }: { lijst: Begrip[] }) {
+  if (!lijst.length) return null;
+  return (
+    <ul className="begrippen">
+      {lijst.map((b) => (
+        <li key={b.term}>
+          <details>
+            <summary>{b.term}</summary>
+            <p>{b.uitleg}</p>
+            {b.bron && (
+              <p className="tiny">
+                Bron: <Ext href={b.bron.url}>{b.bron.label}</Ext>
+              </p>
+            )}
+          </details>
+        </li>
+      ))}
+    </ul>
+  );
+}

@@ -14,6 +14,8 @@ export type Bedrijf = Partial<Record<BedrijfVeld, string>> & {
   aanbodVoorWie?: string;
   aanbodProbleem?: string;
   aanbodResultaat?: string;
+  /** De invoer van de tariefcalculator (JSON), zodat je later verder kunt rekenen. */
+  tariefInvoer?: string;
 };
 
 export type Voorkeuren = { mailMaandag: boolean; mailVrijdag: boolean; mailZondag: boolean };
